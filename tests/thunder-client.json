@@ -1,0 +1,254 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Servidor Roles JWT - Productos",
+  "collectionId": "col-001",
+  "dateExported": "2024-06-04",
+  "version": "1.1",
+  "folders": [
+    {
+      "id": "folder-auth",
+      "name": "🔐 Auth",
+      "containerId": ""
+    },
+    {
+      "id": "folder-user",
+      "name": "🛒 Productos (User)",
+      "containerId": ""
+    },
+    {
+      "id": "folder-admin",
+      "name": "👑 Productos (Admin)",
+      "containerId": ""
+    }
+  ],
+  "requests": [
+    {
+      "id": "req-01",
+      "colId": "col-001",
+      "containerId": "folder-auth",
+      "name": "Register - User",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Juan Pérez\",\n  \"email\": \"juan@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"user\"\n}"
+      }
+    },
+    {
+      "id": "req-02",
+      "colId": "col-001",
+      "containerId": "folder-auth",
+      "name": "Register - Admin",
+      "url": "{{baseUrl}}/api/auth/register",
+      "method": "POST",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Admin Sistema\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\",\n  \"role\": \"admin\"\n}"
+      }
+    },
+    {
+      "id": "req-03",
+      "colId": "col-001",
+      "containerId": "folder-auth",
+      "name": "Login - User",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"juan@example.com\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "id": "req-04",
+      "colId": "col-001",
+      "containerId": "folder-auth",
+      "name": "Login - Admin",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}"
+      }
+    },
+    {
+      "id": "req-05",
+      "colId": "col-001",
+      "containerId": "folder-auth",
+      "name": "Get Profile (me)",
+      "url": "{{baseUrl}}/api/auth/me",
+      "method": "GET",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{userToken}}" }]
+    },
+    {
+      "id": "req-06",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "Crear Producto",
+      "url": "{{baseUrl}}/api/products",
+      "method": "POST",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{userToken}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Hamburguesa Clásica\",\n  \"description\": \"Hamburguesa con cheddar y papas fritas incluidas\",\n  \"price\": 1500,\n  \"category\": \"food\",\n  \"stock\": 20\n}"
+      }
+    },
+    {
+      "id": "req-07",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "Listar Mis Productos",
+      "url": "{{baseUrl}}/api/products",
+      "method": "GET",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{userToken}}" }]
+    },
+    {
+      "id": "req-08",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "Listar Mis Productos (paginación)",
+      "url": "{{baseUrl}}/api/products?page=1&limit=5",
+      "method": "GET",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{userToken}}" }]
+    },
+    {
+      "id": "req-09",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "Listar Mis Productos (con filtro)",
+      "url": "{{baseUrl}}/api/products?filter=category:food&sort=asc",
+      "method": "GET",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{userToken}}" }]
+    },
+    {
+      "id": "req-10",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "Obtener Producto por ID",
+      "url": "{{baseUrl}}/api/products/{{productId}}",
+      "method": "GET",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{userToken}}" }]
+    },
+    {
+      "id": "req-11",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "Actualizar Producto",
+      "url": "{{baseUrl}}/api/products/{{productId}}",
+      "method": "PATCH",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{userToken}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"price\": 1800,\n  \"stock\": 15\n}"
+      }
+    },
+    {
+      "id": "req-12",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "Eliminar Producto (user propio)",
+      "url": "{{baseUrl}}/api/products/{{productId}}",
+      "method": "DELETE",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{userToken}}" }]
+    },
+    {
+      "id": "req-13",
+      "colId": "col-001",
+      "containerId": "folder-admin",
+      "name": "Listar TODOS los Productos",
+      "url": "{{baseUrl}}/api/products/all",
+      "method": "GET",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{adminToken}}" }]
+    },
+    {
+      "id": "req-14",
+      "colId": "col-001",
+      "containerId": "folder-admin",
+      "name": "Listar TODOS (con query params)",
+      "url": "{{baseUrl}}/api/products/all?page=1&limit=20&sort=asc&filter=category:food",
+      "method": "GET",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{adminToken}}" }]
+    },
+    {
+      "id": "req-15",
+      "colId": "col-001",
+      "containerId": "folder-admin",
+      "name": "Eliminar Cualquier Producto (admin)",
+      "url": "{{baseUrl}}/api/products/{{productId}}",
+      "method": "DELETE",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{adminToken}}" }]
+    },
+    {
+      "id": "req-16",
+      "colId": "col-001",
+      "containerId": "folder-auth",
+      "name": "❌ Error - Login credenciales incorrectas",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"juan@example.com\",\n  \"password\": \"contraseña_incorrecta\"\n}"
+      }
+    },
+    {
+      "id": "req-17",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "❌ Error - Crear producto sin token",
+      "url": "{{baseUrl}}/api/products",
+      "method": "POST",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Producto sin auth\",\n  \"description\": \"Este request debe fallar con 401\",\n  \"price\": 100,\n  \"category\": \"test\"\n}"
+      }
+    },
+    {
+      "id": "req-18",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "❌ Error - User accede a /all (403)",
+      "url": "{{baseUrl}}/api/products/all",
+      "method": "GET",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{userToken}}" }]
+    },
+    {
+      "id": "req-19",
+      "colId": "col-001",
+      "containerId": "folder-user",
+      "name": "❌ Error - Validación Zod (price negativo)",
+      "url": "{{baseUrl}}/api/products",
+      "method": "POST",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{userToken}}" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"P\",\n  \"description\": \"corta\",\n  \"price\": -10,\n  \"category\": \"x\"\n}"
+      }
+    }
+  ],
+  "environments": [
+    {
+      "id": "env-local",
+      "name": "Local",
+      "variables": [
+        { "name": "baseUrl", "value": "http://localhost:3000" },
+        { "name": "userToken", "value": "" },
+        { "name": "adminToken", "value": "" },
+        { "name": "productId", "value": "" }
+      ]
+    }
+  ]
+}
